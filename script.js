@@ -151,8 +151,8 @@
         },
         sprm: {
             partner: 'Malaysian Anti-Corruption Commission (SPRM)', logo: 'image/sprm.png', sector: 'Government · Federal Agency',
-            title: 'Corporate Mugs', scope: 'Merchandise', role: 'Subcontractor',
-            text: ['Supplied and delivered corporate mugs to SPRM as a subcontractor.'],
+            title: 'Corporate Mugs', scope: 'Merchandise', role: 'Supplier',
+            text: ['Supplied and delivered corporate mugs to SPRM.'],
             images: [
                 { src: 'image/projects/mugs-1.svg', alt: 'Corporate mug', illustration: true },
                 { src: 'image/projects/mugs-2.svg', alt: 'Set of corporate mugs', illustration: true },
