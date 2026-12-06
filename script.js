@@ -94,12 +94,14 @@
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // home hero: slides with topic tabs along the bottom, changing every 7 seconds
+    // home hero: slides with topic tabs along the bottom.
+    // The active tab's label fills with mint over 7 seconds; when the fill ends, the next slide shows.
+    // Hovering or focusing the hero pauses the fill (and so the slideshow) where it is.
     var hs = document.querySelector('.hs');
     if (hs) {
         var slides = hs.querySelectorAll('.hs-slide');
         var tabs = hs.querySelectorAll('.hs-tabs button');
-        var cur = 0, timer = null;
+        var cur = 0;
         function go(n) {
             cur = (n + slides.length) % slides.length;
             Array.prototype.forEach.call(slides, function (s, i) {
@@ -109,26 +111,38 @@
                 s.querySelectorAll('a').forEach(function (a) { a.tabIndex = i === cur ? 0 : -1; });
             });
             Array.prototype.forEach.call(tabs, function (t, i) { t.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+            // phones: the tab row scrolls sideways, so bring the active tab into view (without moving the page)
+            var row = tabs[cur].parentNode;
+            if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[cur].offsetLeft - 8, behavior: reduceMotion ? 'auto' : 'smooth' });
+            if (!reduceMotion) {
+                hs.classList.remove('run');
+                void hs.offsetWidth;            // restart the fill animation from the beginning
+                hs.classList.add('run');
+            }
         }
-        function play() { if (!reduceMotion) { stop(); timer = setInterval(function () { go(cur + 1); }, 7000); } }
-        function stop() { if (timer) clearInterval(timer); timer = null; }
         Array.prototype.forEach.call(tabs, function (t, i) {
-            t.addEventListener('click', function () { go(i); play(); });
+            t.addEventListener('click', function () { go(i); });
+            var label = t.querySelector('span');
+            if (label) label.addEventListener('animationend', function () {
+                if (i === cur) go(cur + 1);
+            });
         });
-        hs.addEventListener('mouseenter', stop);
-        hs.addEventListener('mouseleave', play);
-        hs.addEventListener('focusin', stop);
+        function pause() { hs.classList.add('paused'); }
+        function resume() { if (!hs.contains(document.activeElement)) hs.classList.remove('paused'); }
+        hs.addEventListener('mouseenter', pause);
+        hs.addEventListener('mouseleave', resume);
+        hs.addEventListener('focusin', pause);
+        hs.addEventListener('focusout', function () { setTimeout(function () { if (!hs.matches(':hover')) resume(); }, 0); });
         // swipe on phones
         var sx = null;
         hs.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
         hs.addEventListener('touchend', function (e) {
             if (sx === null) return;
             var dx = e.changedTouches[0].clientX - sx;
-            if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); }
+            if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
             sx = null;
         });
         go(0);
-        play();
     }
 
     // partner rows: repeat the cards until they fill the screen, then double them

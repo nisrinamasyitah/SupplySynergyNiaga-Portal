@@ -1247,3 +1247,30 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 @media (prefers-reduced-motion: reduce) { .hs-slide .hs-text { transition: none; } }
 .hs-text h1, .hs-text h2 { max-width: 980px; }
 @media (max-width: 960px) { .hs-text { justify-content: flex-end; padding-bottom: 48px; } }
+
+/* hero tabs: the active tab's text and top line fill with mint while its slide is showing */
+.hs { --hs-time: 7s; }
+.hs-tabs button span {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--mint) 0 50%, rgba(255,255,255,.78) 50% 100%) 100% 0 / 200% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    transition: background-position .3s;
+}
+.hs-tabs button:hover span { background-position: 100% 0; filter: brightness(1.25); }
+.hs-tabs button[aria-selected="true"] { color: inherit; }
+.hs-tabs button[aria-selected="true"]::before { background: rgba(95,227,192,.25); }
+.hs-tabs button::after {
+    content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px;
+    background: var(--mint); transform: scaleX(0); transform-origin: 0 50%;
+}
+.hs.run .hs-tabs button[aria-selected="true"] span { animation: hs-fill var(--hs-time) linear forwards; }
+.hs.run .hs-tabs button[aria-selected="true"]::after { animation: hs-line var(--hs-time) linear forwards; }
+.hs.paused .hs-tabs button span, .hs.paused .hs-tabs button::after { animation-play-state: paused; }
+/* no autoplay: show the active tab fully filled */
+.hs:not(.run) .hs-tabs button[aria-selected="true"] span { background-position: 0 0; }
+.hs:not(.run) .hs-tabs button[aria-selected="true"]::after { transform: none; }
+@keyframes hs-fill { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes hs-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hs.run.paused .hs-tabs button[aria-selected="true"] span,
+.hs.run.paused .hs-tabs button[aria-selected="true"]::after { animation-play-state: paused; }
