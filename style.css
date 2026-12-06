@@ -1245,3 +1245,5 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 }
 @media (max-width: 600px) { .hs-text { padding-left: 16px; padding-right: 16px; } }
 @media (prefers-reduced-motion: reduce) { .hs-slide .hs-text { transition: none; } }
+.hs-text h1, .hs-text h2 { max-width: 980px; }
+@media (max-width: 960px) { .hs-text { justify-content: flex-end; padding-bottom: 48px; } }
