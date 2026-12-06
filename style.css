@@ -1313,3 +1313,6 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 .intro-flyer .if-img:hover { transform: translateY(-4px); }
 .intro-flyer .if-img img { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .intro-flyer { grid-template-columns: 1fr; } .intro-flyer .if-img { max-width: 460px; } }
+
+/* Printing card: the collage is bright, so deepen the overlay behind the text */
+.division:has(img[src*="printing-production"])::after { background: linear-gradient(0deg, rgba(4,6,9,.95) 0%, rgba(4,6,9,.6) 50%, rgba(4,6,9,.15) 100%); }
