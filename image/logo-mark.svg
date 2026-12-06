@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 15 588 681">
+<defs>
+<path id="m" d="M308 25L25 189V522L308 686L590 522V446L308 610L93 485V231L308 106L457 192L400 225L308 172L167 254V316L365 431L308 464L214 410L154 445L308 534L452 451V389L257 276L312 244L405 298L590 190Z"/>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="308" y2="0"><stop offset="0" stop-color="#3ec3e8"/><stop offset="1" stop-color="#2a7ed6"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="308" y1="0" x2="590" y2="0"><stop offset="0" stop-color="#47d1b3"/><stop offset="1" stop-color="#6eebcb"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+<clipPath id="l"><rect width="308" height="714"/></clipPath><clipPath id="r"><rect x="308" width="310" height="714"/></clipPath>
+</defs>
+<use href="#m" fill="url(#b)" clip-path="url(#l)"/><use href="#m" fill="url(#g)" clip-path="url(#r)"/>
+<use href="#m" fill="url(#s)"/><use href="#m" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linejoin="round"/>
+</svg>
