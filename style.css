@@ -1351,3 +1351,35 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 
 /* Printing card: the collage is bright, so deepen the overlay behind the text */
 .division:has(img[src*="printing-production"])::after { background: linear-gradient(0deg, rgba(4,6,9,.95) 0%, rgba(4,6,9,.6) 50%, rgba(4,6,9,.15) 100%); }
+
+/* Our Business: six lines (3 x 2) with flyer-style hexagon badges */
+.divisions.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.div-hex {
+    display: grid; place-items: center; width: 54px; height: 62px; margin-bottom: 16px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--mint); color: #0b1a2b; font-size: 21px;
+}
+.division:nth-child(odd) .div-hex { background: #12304f; color: var(--mint); }
+.div-photo.div-icon {         /* card with no photo: brand gradient and a large faint icon */
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 70% 30%, rgba(95,227,192,.22), transparent 60%), linear-gradient(150deg, #10324a, #0a1622 70%);
+}
+.div-photo.div-icon i { font-size: clamp(90px, 10vw, 150px); color: rgba(95,227,192,.16); transform: translateY(-18%); }
+.svc-visual.svc-icon {
+    display: grid; place-items: center; min-height: 340px;
+    background: radial-gradient(circle at 65% 30%, rgba(95,227,192,.2), transparent 60%), linear-gradient(150deg, #10324a, #0a1622 70%);
+}
+.svc-visual.svc-icon .div-hex { position: static; width: 150px; height: 172px; margin: 0; font: 900 58px/1 'Font Awesome 5 Free'; color: #0b1a2b; }
+.svc-visual.svc-icon .div-hex i { font-size: 58px; }
+@media (max-width: 760px) { .svc-visual.svc-icon { min-height: 0; } .svc-visual.svc-icon .div-hex { width: 104px; height: 120px; } .svc-visual.svc-icon .div-hex i { font-size: 40px; } }
+/* alternate photo side on every second business */
+@media (min-width: 961px) {
+    .section-alt > .svc-detail { grid-template-columns: minmax(0, 1fr) 380px; }
+    .section-alt > .svc-detail .svc-visual { order: 2; }
+}
+@media (max-width: 1100px) { .divisions.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px)  { .divisions.six { grid-template-columns: 1fr; } }
+
+/* hero: five topic tabs */
+.hs-tabs-inner:has(> button:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 961px) and (max-width: 1180px) { .section-alt > .svc-detail { grid-template-columns: minmax(0, 1fr) 320px; } }
