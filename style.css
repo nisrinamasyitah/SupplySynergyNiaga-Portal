@@ -1274,3 +1274,42 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 @keyframes hs-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hs.run.paused .hs-tabs button[aria-selected="true"] span,
 .hs.run.paused .hs-tabs button[aria-selected="true"]::after { animation-play-state: paused; }
+
+/* first slide: the logo mark fills with its colours from the bottom up */
+.hs-logo {
+    position: absolute; z-index: 2;
+    right: var(--hs-pad); top: calc(50% + var(--hh) / 2 - 38px); transform: translateY(-50%);
+    width: clamp(240px, 24vw, 430px); aspect-ratio: 618 / 714;
+    pointer-events: none;
+}
+.hs-logo span { position: absolute; inset: 0; }
+.hs-logo-ghost {              /* the empty logo: a faint silhouette */
+    background: rgba(255,255,255,.12);
+    -webkit-mask: url('image/logo-mark.png') center / contain no-repeat;
+            mask: url('image/logo-mark.png') center / contain no-repeat;
+}
+.hs-logo-fill {               /* the colour, revealed from the bottom */
+    background: url('image/logo-mark.png') center / contain no-repeat;
+    clip-path: inset(100% 0 0 0);
+}
+.hs-slide.is-active .hs-logo-fill { animation: hs-logo-fill 3.2s cubic-bezier(.45,.05,.25,1) .5s forwards; }
+@keyframes hs-logo-fill { to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 960px) { .hs-logo { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .hs-logo-fill { clip-path: none; }
+    .hs-slide.is-active .hs-logo-fill { animation: none; }
+}
+.hs-slide:first-child .hs-text h1 { max-width: min(980px, 50vw); }
+.hs-slide:first-child .hs-text p { max-width: min(620px, 46vw); }
+
+/* About: logo in the circle */
+.ab-circle.ab-logo { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(95,227,192,.14), rgba(61,139,224,.08) 55%, rgba(255,255,255,.02) 75%); border: 1px solid rgba(255,255,255,.08); }
+.ab-circle.ab-logo img { width: 52%; height: auto; object-fit: contain; }
+
+/* About: introducing flyer */
+.intro-flyer { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: clamp(32px, 6vw, 90px); align-items: center; }
+.intro-flyer .if-text p { color: var(--muted); max-width: 520px; margin: 18px 0 28px; }
+.intro-flyer .if-img { display: block; border-radius: var(--rc); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); transition: transform .3s; }
+.intro-flyer .if-img:hover { transform: translateY(-4px); }
+.intro-flyer .if-img img { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .intro-flyer { grid-template-columns: 1fr; } .intro-flyer .if-img { max-width: 460px; } }
