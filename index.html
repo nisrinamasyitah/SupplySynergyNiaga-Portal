@@ -31,21 +31,6 @@
 </head>
 <body>
 
-<!-- ═════════ TOP BAR ═════════ -->
-<div class="topbar">
-    <div class="wrap topbar-inner">
-        <div class="tb-left">
-            <span><i class="fas fa-building"></i><span class="tb-long">Company No.</span><span class="tb-short">Co. No.</span>003892019-H</span>
-            <span><i class="fas fa-map-marker-alt"></i>Kedah, Malaysia</span>
-        </div>
-        <div class="tb-right">
-            <a href="tel:+601114945722"><i class="fas fa-phone-alt"></i>+60 11-1494 5722</a>
-            <a href="careers.html#suppliers"><i class="fas fa-industry"></i><span class="tb-long">Supplier Registration</span><span class="tb-short">Suppliers</span></a>
-            <a href="company-profile.pdf" target="_blank"><i class="fas fa-file-pdf"></i><span class="tb-long">Company Profile</span><span class="tb-short">Profile</span></a>
-        </div>
-    </div>
-</div>
-
 <!-- ═════════ HEADER ═════════ -->
 <header class="header" id="header">
     <span class="progress" id="progress" aria-hidden="true"></span>
@@ -54,6 +39,14 @@
             <span class="biz-mark" aria-hidden="true"></span>
             <span class="brand-name">Supply Synergy <span class="biz-accent">Niaga</span></span>
         </a>
+        <div class="hdr-right">
+            <div class="util">
+                <a href="company-profile.pdf" target="_blank">Company Profile</a>
+                <a href="careers.html#suppliers">Suppliers</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="tel:+601114945722" class="util-ic" aria-label="Call +60 11-1494 5722"><i class="fas fa-phone-alt"></i></a>
+                <a href="https://wa.me/601114945722" target="_blank" rel="noopener" class="util-ic" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
         <nav class="nav" id="nav">
             <a href="index.html" class="top current" aria-current="page">Home</a>
             <div class="dd">
@@ -111,6 +104,7 @@
             </div>
             <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         </nav>
+        </div>
         <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
@@ -119,57 +113,72 @@
 
 <main>
 
-<!-- HERO -->
-<section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true">
-        <img src="image/hero-warehouse.jpg" alt="">
-    </div>
-    <div class="wrap hero-inner">
-        <div class="hero-text">
-            <p class="hero-eyebrow">Supply Synergy Niaga (003892019-H)</p>
+<!-- HERO: slides with topic tabs -->
+<section class="hero hs" id="home" aria-roledescription="carousel" aria-label="Highlights">
+    <div class="hs-slide is-active">
+        <img class="hs-img" src="image/hero-warehouse.jpg" alt="" style="object-position: 60% 50%">
+        <div class="wrap hs-text">
             <h1>Everything you need, we supply.</h1>
-            <p class="hero-lead">
-                Office equipment, stationery, printing, uniforms and corporate merchandise, supplied directly
-                to government agencies, businesses and institutions across Malaysia, on time, every time.
-            </p>
-            <div class="home-actions">
-                <a href="contact.html" class="btn btn-primary">Request a Quotation</a>
-                <a href="services.html" class="btn btn-outline">Our Business</a>
+            <p>Office equipment, stationery, printing, uniforms and corporate merchandise, supplied directly to government agencies, businesses and institutions across Malaysia, on time, every time.</p>
+            <div class="hs-links">
+                <a href="contact.html" class="circ-link">Request a quotation <i class="fas fa-arrow-right"></i></a>
+                <a href="services.html" class="circ-link">Our business <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </div>
-
-    <!-- at a glance -->
-    <div class="glance" aria-label="Company at a glance">
-        <div class="wrap glance-inner">
-            <p class="glance-label">At a <br>Glance</p>
-            <dl class="glance-grid">
-                <div><dt>Registration No.</dt><dd>003892019-H</dd></div>
-                <div><dt>Headquarters</dt><dd>Kedah, Malaysia</dd></div>
-                <div><dt>Business Divisions</dt><dd>3 Core Divisions</dd></div>
-                <div><dt>Sectors Served</dt><dd>Government &amp; Private</dd></div>
-            </dl>
+    <div class="hs-slide">
+        <img class="hs-img" src="image/services/office-equipment.jpg" alt="" loading="lazy" style="object-position: 40% 50%">
+        <div class="wrap hs-text">
+            <h2>Office Equipment</h2>
+            <p>Furniture, machines and devices supplied to your specification and delivered ready for use.</p>
+            <div class="hs-links"><a href="services.html#office-equipment" class="circ-link">Read more <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+    <div class="hs-slide">
+        <img class="hs-img" src="image/Gsupply.jpeg" alt="" loading="lazy" style="object-position: 25% 50%">
+        <div class="wrap hs-text">
+            <h2>General Supplies</h2>
+            <p>Stationery and everyday consumables, supplied on demand or on a regular schedule.</p>
+            <div class="hs-links"><a href="services.html#general-supplies" class="circ-link">Read more <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+    <div class="hs-slide">
+        <img class="hs-img" src="image/Gsupply.jpeg" alt="" loading="lazy" style="object-position: 85% 50%">
+        <div class="wrap hs-text">
+            <h2>Printing &amp; Merchandise</h2>
+            <p>Printed materials, branded merchandise and apparel, produced and supplied for your organisation.</p>
+            <div class="hs-links"><a href="services.html#printing-merchandise" class="circ-link">Read more <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+    <div class="hs-tabs" role="tablist" aria-label="Choose a highlight">
+        <div class="wrap hs-tabs-inner">
+            <button type="button" role="tab" aria-selected="true">Supply Synergy Niaga</button>
+            <button type="button" role="tab" aria-selected="false">Office Equipment</button>
+            <button type="button" role="tab" aria-selected="false">General Supplies</button>
+            <button type="button" role="tab" aria-selected="false">Printing &amp; Merchandise</button>
         </div>
     </div>
 </section>
 
 <!-- WHO WE ARE -->
 <section class="section">
-    <div class="wrap who">
-        <div class="who-main">
-            <div class="sec-head"><span class="sec-name">Who We Are</span></div>
-            <h2 class="sec-title">One accountable partner for your organisation's supply needs.</h2>
-            <p class="lead">Supply Synergy Niaga is a Malaysian supply company headquartered in Kedah. We supply organisations with the equipment and supplies they rely on every day, and deliver them ourselves to the agreed date.</p>
-            <a href="about.html" class="text-link">Corporate profile <i class="fas fa-arrow-right"></i></a>
+    <div class="wrap">
+        <div class="sec-intro">
+            <h2 class="sec-title">Who <strong>We Are</strong></h2>
+            <div>
+                <p>Supply Synergy Niaga is a Malaysian supply company headquartered in Kedah. We supply organisations with the equipment and supplies they rely on every day, and deliver them ourselves to the agreed date.</p>
+                <a href="about.html" class="pill">Corporate profile <i class="fas fa-arrow-right"></i></a>
+            </div>
         </div>
-        <div class="who-why">
-            <p class="who-why-title">Why organisations work with us</p>
-            <ul class="strengths">
-                <li><strong>One point of contact</strong><p>You deal directly with us, from quotation to delivery.</p></li>
-                <li><strong>Written, itemised quotations</strong><p>Clear pricing and terms agreed in writing before every order.</p></li>
-                <li><strong>Proper documentation</strong><p>Complete records for every order, ready for audit and reference.</p></li>
-                <li><strong>Public-sector experience</strong><p>Supplied to federal agencies and local councils.</p></li>
-            </ul>
+        <div class="hl">
+            <div class="hl-img"><img src="image/office E.jpeg" alt="Office workstation at Supply Synergy Niaga" loading="lazy"></div>
+            <div class="hl-list">
+                <p class="hl-title">Why organisations work with us</p>
+                <details open><summary>One point of contact</summary><p>You deal directly with us, from quotation to delivery.</p></details>
+                <details><summary>Written, itemised quotations</summary><p>Clear pricing and terms agreed in writing before every order.</p></details>
+                <details><summary>Proper documentation</summary><p>Complete records for every order, ready for audit and reference.</p></details>
+                <details><summary>Public-sector experience</summary><p>Supplied to federal agencies and local councils.</p></details>
+            </div>
         </div>
     </div>
 </section>
@@ -178,13 +187,10 @@
 <section class="section section-alt">
     <div class="wrap">
         <div class="sec-intro">
+            <h2 class="sec-title">Our <strong>Business</strong></h2>
             <div>
-                <div class="sec-head"><span class="sec-name">Our Business</span></div>
-                <h2 class="sec-title">Three lines of business, delivered as one service.</h2>
-            </div>
-            <div>
-                <p>You deal directly with our team for every order, with proper documentation from quotation to delivery.</p>
-                <a href="services.html" class="text-link">Explore our business <i class="fas fa-arrow-right"></i></a>
+                <p>Three lines of business, delivered as one service. You deal directly with our team for every order, with proper documentation from quotation to delivery.</p>
+                <a href="services.html" class="pill">View all <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
         <div class="divisions">
@@ -192,22 +198,16 @@
                 <span class="div-photo"><img src="image/services/office-equipment.jpg" alt="" loading="lazy"></span>
                 <h3>Office Equipment</h3>
                 <p>Furniture, machines and devices supplied to your specification and delivered ready for use.</p>
-                <ul><li>Office furniture</li><li>Printers &amp; office machines</li><li>Computer peripherals</li></ul>
-                <span class="div-more">Learn more <i class="fas fa-arrow-right"></i></span>
             </a>
             <a href="services.html#general-supplies" class="division">
                 <span class="div-photo"><img src="image/services/logistics-procurement.jpg" alt="" loading="lazy"></span>
                 <h3>General Supplies</h3>
                 <p>Stationery and everyday consumables, supplied on demand or on a regular schedule.</p>
-                <ul><li>Stationery &amp; paper</li><li>Office consumables</li><li>Pantry &amp; cleaning supplies</li></ul>
-                <span class="div-more">Learn more <i class="fas fa-arrow-right"></i></span>
             </a>
             <a href="services.html#printing-merchandise" class="division">
-                <span class="div-photo"><img src="image/services/general-supplies.jpg" alt="" loading="lazy" style="object-position: 50% 56%"></span>
+                <span class="div-photo"><img src="image/services/general-supplies.jpg" alt="" loading="lazy" style="object-position: 62% 50%"></span>
                 <h3>Printing &amp; Merchandise</h3>
                 <p>Printed materials, branded merchandise and apparel, produced and supplied for your organisation.</p>
-                <ul><li>Business cards &amp; stickers</li><li>Corporate gifts &amp; mugs</li><li>Uniforms, apparel &amp; jerseys</li></ul>
-                <span class="div-more">Learn more <i class="fas fa-arrow-right"></i></span>
             </a>
         </div>
     </div>
@@ -216,9 +216,9 @@
 <!-- PARTNERS -->
 <section class="section partners" id="partners" aria-label="Our partners">
     <div class="wrap">
-        <div class="sec-head"><span class="sec-name">Our Partners</span></div>
-        <div class="partners-head">
-            <h2 class="sec-title">Trusted by government agencies and private brands.</h2>
+        <div class="sec-intro">
+            <h2 class="sec-title">Our <strong>Partners</strong></h2>
+            <div><p>Trusted by government agencies and private brands.</p></div>
         </div>
     </div>
     <div class="pm-row">
@@ -249,13 +249,10 @@
 <section class="section section-alt">
     <div class="wrap">
         <div class="sec-intro">
-            <div>
-                <div class="sec-head"><span class="sec-name">Featured Projects</span></div>
-                <h2 class="sec-title">Delivered for government and private sector partners.</h2>
-            </div>
+            <h2 class="sec-title">Featured <strong>Projects</strong></h2>
             <div>
                 <p>Supply, printing and merchandise work for a federal agency, local authorities and private brands.</p>
-                <a href="projects.html" class="text-link">View all projects <i class="fas fa-arrow-right"></i></a>
+                <a href="projects.html" class="pill">View all <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
         <div class="projects">
@@ -264,7 +261,7 @@
                 <div class="project-body">
                     <span class="project-tag">Government &middot; Municipal Council</span>
                     <h3>Majlis Perbandaran Sepang</h3>
-                    <span class="project-more">View project <i class="fas fa-arrow-right"></i></span>
+                    <span class="project-more">Read more <i class="fas fa-arrow-right"></i></span>
                 </div>
             </article>
             <article class="project" data-project="mekjajewels" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View project for MekjaJewels">
@@ -272,7 +269,7 @@
                 <div class="project-body">
                     <span class="project-tag">Private &middot; Jewellery Brand</span>
                     <h3>MekjaJewels</h3>
-                    <span class="project-more">View project <i class="fas fa-arrow-right"></i></span>
+                    <span class="project-more">Read more <i class="fas fa-arrow-right"></i></span>
                 </div>
             </article>
             <article class="project" data-project="nelmora" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View project for Nelmora Parfums">
@@ -280,7 +277,7 @@
                 <div class="project-body">
                     <span class="project-tag">Private &middot; Fragrance Brand</span>
                     <h3>Nelmora Parfums</h3>
-                    <span class="project-more">View project <i class="fas fa-arrow-right"></i></span>
+                    <span class="project-more">Read more <i class="fas fa-arrow-right"></i></span>
                 </div>
             </article>
             <article class="project" data-project="sprm" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View project for Malaysian Anti-Corruption Commission (SPRM)">
@@ -288,7 +285,7 @@
                 <div class="project-body">
                     <span class="project-tag">Government &middot; Federal Agency</span>
                     <h3>Malaysian Anti-Corruption Commission (SPRM)</h3>
-                    <span class="project-more">View project <i class="fas fa-arrow-right"></i></span>
+                    <span class="project-more">Read more <i class="fas fa-arrow-right"></i></span>
                 </div>
             </article>
         </div>
@@ -300,54 +297,49 @@
     <div class="wrap leader-feature">
         <div class="lf-photo"><img src="image/F-leader.jpg" alt="Muhammad Fauzi Bin Ahmad, Managing Director"></div>
         <div class="lf-body">
-            <div class="sec-head"><span class="sec-name">Leadership</span></div>
-            <h2 class="sec-title">Led with integrity and accountability.</h2>
+            <h2 class="sec-title">Our <strong>Leadership</strong></h2>
             <p class="lf-name">Muhammad Fauzi Bin Ahmad</p>
             <p class="lf-role">Managing Director</p>
             <p>Leads the company's strategy, operations and partner relationships.</p>
-            <a href="about.html#leadership" class="text-link">Our leaders <i class="fas fa-arrow-right"></i></a>
+            <a href="about.html#leadership" class="circ-link">Our leaders <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
 
-<!-- CORPORATE RESOURCES -->
-<section class="section section-alt">
+<!-- CORPORATE RESOURCES: photo band with document panel -->
+<section class="docs-band">
+    <div class="db-img" aria-hidden="true"><img src="image/hero-warehouse.jpg" alt="" loading="lazy"></div>
     <div class="wrap">
-        <div class="sec-intro">
-            <div>
-                <div class="sec-head"><span class="sec-name">Corporate Resources</span></div>
-                <h2 class="sec-title">Documents and policies.</h2>
+        <h2 class="sec-title">Corporate <strong>Resources</strong></h2>
+        <p class="db-sub">Key company documents for procurement officers, partners and suppliers.</p>
+        <div class="db-panel">
+            <div class="db-head">
+                <h3>Key documents</h3>
+                <a href="company-profile.pdf" target="_blank" class="circ-link">Company profile <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div>
-                <p>Key company documents for procurement officers, partners and suppliers.</p>
-            </div>
+            <ul class="docs">
+                <li><a href="company-profile.pdf" target="_blank">
+                    <span class="doc-name"><strong>Company Profile</strong><small>Corporate overview of Supply Synergy Niaga</small></span>
+                    <span class="doc-type">PDF</span>
+                    <span class="doc-act" aria-label="Download"><i class="fas fa-download"></i></span>
+                </a></li>
+                <li><a href="careers.html#suppliers">
+                    <span class="doc-name"><strong>Supplier Registration</strong><small>For manufacturers, wholesalers and service providers</small></span>
+                    <span class="doc-type">Form</span>
+                    <span class="doc-act" aria-label="Register"><i class="fas fa-arrow-right"></i></span>
+                </a></li>
+                <li><a href="privacy-policy.html">
+                    <span class="doc-name"><strong>Privacy Policy</strong><small>How we handle personal data, in line with the PDPA 2010</small></span>
+                    <span class="doc-type">Policy</span>
+                    <span class="doc-act" aria-label="Read"><i class="fas fa-arrow-right"></i></span>
+                </a></li>
+                <li><a href="terms.html">
+                    <span class="doc-name"><strong>Terms &amp; Conditions</strong><small>Quotations, orders, delivery and payment</small></span>
+                    <span class="doc-type">Policy</span>
+                    <span class="doc-act" aria-label="Read"><i class="fas fa-arrow-right"></i></span>
+                </a></li>
+            </ul>
         </div>
-        <ul class="docs">
-            <li><a href="company-profile.pdf" target="_blank">
-                <i class="fas fa-file-pdf"></i>
-                <span class="doc-name"><strong>Company Profile</strong><small>Corporate overview of Supply Synergy Niaga</small></span>
-                <span class="doc-type">PDF</span>
-                <span class="doc-act">Download <i class="fas fa-download"></i></span>
-            </a></li>
-            <li><a href="careers.html#suppliers">
-                <i class="fas fa-industry"></i>
-                <span class="doc-name"><strong>Supplier Registration</strong><small>For manufacturers, wholesalers and service providers</small></span>
-                <span class="doc-type">Form</span>
-                <span class="doc-act">Register <i class="fas fa-arrow-right"></i></span>
-            </a></li>
-            <li><a href="privacy-policy.html">
-                <i class="fas fa-user-shield"></i>
-                <span class="doc-name"><strong>Privacy Policy</strong><small>How we handle personal data, in line with the PDPA 2010</small></span>
-                <span class="doc-type">Policy</span>
-                <span class="doc-act">Read <i class="fas fa-arrow-right"></i></span>
-            </a></li>
-            <li><a href="terms.html">
-                <i class="fas fa-file-contract"></i>
-                <span class="doc-name"><strong>Terms &amp; Conditions</strong><small>Quotations, orders, delivery and payment</small></span>
-                <span class="doc-type">Policy</span>
-                <span class="doc-act">Read <i class="fas fa-arrow-right"></i></span>
-            </a></li>
-        </ul>
     </div>
 </section>
 
@@ -367,58 +359,43 @@
 </main>
 
 <!-- ═════════ FOOTER ═════════ -->
-<footer class="biz-footer">
-    <div class="wrap bf-grid">
-        <div class="bf-brand">
+<footer class="pf">
+    <div class="wrap">
+        <div class="pf-top">
             <a href="index.html" class="brand">
                 <span class="biz-mark" aria-hidden="true"></span>
                 <span class="brand-name">Supply Synergy <span class="biz-accent">Niaga</span></span>
             </a>
-            <p class="bf-reg">Company No. 003892019-H</p>
-            <p>Office equipment, general supplies, printing and corporate merchandise for businesses and organisations in Malaysia.</p>
-            <div class="bf-social">
+            <nav class="pf-nav" aria-label="Footer">
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Business</a>
+                <a href="projects.html">Projects</a>
+                <a href="careers.html">Careers</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+        <div class="pf-links">
+            <nav class="pf-legal" aria-label="Legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </nav>
+            <nav class="pf-legal" aria-label="Corporate">
+                <a href="company-profile.pdf" target="_blank">Company Profile</a>
+                <a href="careers.html#suppliers">Supplier Registration</a>
+                <a href="mailto:supplysynergymy@gmail.com">supplysynergymy@gmail.com</a>
+                <a href="tel:+601114945722">+60 11-1494 5722</a>
+            </nav>
+        </div>
+        <div class="pf-bottom">
+            <span>&copy; 2026 Supply Synergy Niaga (003892019-H). All rights reserved.</span>
+            <div class="pf-social">
                 <a href="https://wa.me/601114945722" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 <a href="mailto:supplysynergymy@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 <a href="tel:+601114945722" aria-label="Phone"><i class="fas fa-phone-alt"></i></a>
                 <a href="https://maps.app.goo.gl/RT6RMcLfSnPnwhN46" target="_blank" rel="noopener" aria-label="Location"><i class="fas fa-map-marker-alt"></i></a>
             </div>
         </div>
-        <div>
-            <h4>Corporate</h4>
-            <ul>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="about.html#leadership">Leadership</a></li>
-                <li><a href="about.html#corporate-info">Corporate Information</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="company-profile.pdf" target="_blank">Company Profile (PDF)</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4>Our Business</h4>
-            <ul>
-                <li><a href="services.html#office-equipment">Office Equipment</a></li>
-                <li><a href="services.html#general-supplies">General Supplies</a></li>
-                <li><a href="services.html#printing-merchandise">Printing &amp; Merchandise</a></li>
-                <li><a href="careers.html#suppliers">Supplier Registration</a></li>
-                <li><a href="careers.html">Careers</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4>Contact Us</h4>
-            <ul class="bf-contact">
-                <li><i class="fas fa-envelope"></i><a href="mailto:supplysynergymy@gmail.com">supplysynergymy@gmail.com</a></li>
-                <li><i class="fas fa-phone-alt"></i><a href="tel:+601114945722">+60 11-1494 5722</a></li>
-                <li><i class="fas fa-map-marker-alt"></i><a href="https://maps.app.goo.gl/RT6RMcLfSnPnwhN46" target="_blank" rel="noopener">Kedah, Malaysia</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="wrap bf-bottom">
-        <span>&copy; 2026 Supply Synergy Niaga (003892019-H). All Rights Reserved.</span>
-        <nav class="bf-legal" aria-label="Legal">
-            <a href="disclaimer.html">Disclaimer</a>
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms.html">Terms &amp; Conditions</a>
-        </nav>
     </div>
 </footer>
 

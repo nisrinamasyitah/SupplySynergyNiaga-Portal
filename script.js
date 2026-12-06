@@ -94,6 +94,43 @@
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // home hero: slides with topic tabs along the bottom, changing every 7 seconds
+    var hs = document.querySelector('.hs');
+    if (hs) {
+        var slides = hs.querySelectorAll('.hs-slide');
+        var tabs = hs.querySelectorAll('.hs-tabs button');
+        var cur = 0, timer = null;
+        function go(n) {
+            cur = (n + slides.length) % slides.length;
+            Array.prototype.forEach.call(slides, function (s, i) {
+                s.classList.toggle('is-active', i === cur);
+                s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+                // keep links in hidden slides out of the keyboard order
+                s.querySelectorAll('a').forEach(function (a) { a.tabIndex = i === cur ? 0 : -1; });
+            });
+            Array.prototype.forEach.call(tabs, function (t, i) { t.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+        }
+        function play() { if (!reduceMotion) { stop(); timer = setInterval(function () { go(cur + 1); }, 7000); } }
+        function stop() { if (timer) clearInterval(timer); timer = null; }
+        Array.prototype.forEach.call(tabs, function (t, i) {
+            t.addEventListener('click', function () { go(i); play(); });
+        });
+        hs.addEventListener('mouseenter', stop);
+        hs.addEventListener('mouseleave', play);
+        hs.addEventListener('focusin', stop);
+        // swipe on phones
+        var sx = null;
+        hs.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        hs.addEventListener('touchend', function (e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx;
+            if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); }
+            sx = null;
+        });
+        go(0);
+        play();
+    }
+
     // partner rows: repeat the cards until they fill the screen, then double them
     // so the row can scroll forever without a visible jump.
     function startPartnerRow(track) {
