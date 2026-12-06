@@ -1218,3 +1218,30 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--text); line-height: 1.25
 .join-link { gap: 12px; }
 .join-link i { order: -1; width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; font-size: 11px; }
 .join-link:hover i { transform: none; background: var(--mint); border-color: var(--mint); color: #05201a; }
+
+/* full-width header, like Petronas: logo at the left edge, menu to the right edge */
+.header .header-inner { max-width: none; padding: 0 44px; }
+.header .dd-menu { left: 44px; right: 44px; }
+@media (max-width: 960px) { .header .header-inner { padding: 0 24px; } }
+@media (max-width: 600px) { .header .header-inner { padding: 0 16px; } }
+@media (min-width: 961px) { .hs { height: max(680px, 100svh); min-height: 0; } }
+
+/* home hero text: left side, centred vertically in the photo (above the tabs), like Petronas */
+.hs { --hs-pad: clamp(24px, 8vw, 220px); }
+.hs-text {
+    top: 0; bottom: 76px; max-width: none; margin: 0;
+    padding: var(--hh) var(--hs-pad) 0;
+    display: flex; flex-direction: column; justify-content: center;
+}
+.hs-tabs-inner { max-width: none; padding: 0 var(--hs-pad); }
+/* only the current slide's text is visible: no overlap while the photos cross-fade */
+.hs-slide .hs-text { opacity: 0; transition: opacity .25s ease; }
+.hs-slide.is-active .hs-text { opacity: 1; transition: opacity .6s ease .35s; }
+.hs-tabs button:focus { outline: none; }
+.hs-tabs button:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
+@media (max-width: 960px) {
+    .hs-text { bottom: 64px; padding-left: 24px; padding-right: 24px; }
+    .hs-tabs-inner { padding: 0; }
+}
+@media (max-width: 600px) { .hs-text { padding-left: 16px; padding-right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .hs-slide .hs-text { transition: none; } }
